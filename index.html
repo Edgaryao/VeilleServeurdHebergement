@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="asset/index.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <title>Serveur d'Hébergement </title>
+</head>
+
+<body>
+
+    <header id="acceuil">
+        <h3>veille </h3>
+
+        <nav>
+            <a href="#definition">Définition</a>
+            <a href="#fonctionnement">Fonctionnement</a>
+            <a href="#serveur">serveurs</a>
+            <a href="#hebergement">Hebergement</a>
+            <a href="#plateforme">Plateformes</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <p class="hero-tag">Veille · Groupe C · 2026</p>
+        <h1>Serveur d' <span> Hébergement</span> </h1>
+
+    </section>
+
+    <main>
+
+        <span class="section-label" id="definition">Définition</span>
+        <h1 class="section-title">C'est quoi un Serveur d'Hébergement </h1>
+
+
+        <img src="asset/images/serveur.jpg" alt="Logo Hugging Face" width="300">
+
+
+        <p>
+            Un serveur d'hébergement est un ordinateur puissant et sécurisé, connecté 24h/24 à Internet, qui stocke les
+            fichiers (textes, images, vidéos, bases de données) d'un site web ou d'une application. Il permet de rendre
+            ces contenus accessibles aux internautes du monde entier via un nom de domaine.
+
+        </p>
+        <h2 id="fonctionnement"> comment ça fonctionne </h2>
+        <p><strong>Étape 1 — Navigateur</strong><br>
+            Tu tapes une URL dans ton navigateur (Chrome, Firefox…). C'est le point de départ. Le navigateur ne connaît
+            pas encore l'adresse du serveur, il doit d'abord la chercher.</p>
+
+        <p><strong>Étape 2 — Serveur DNS</strong><br>
+            Le navigateur envoie une requête DNS : "C'est quoi l'adresse IP de monsite.com ?". Le DNS (comme un annuaire
+            téléphonique d'Internet) répond avec l'adresse IP correspondante, par exemple 192.168.1.10. Le navigateur
+            sait maintenant où aller.</p>
+
+        <p><strong>Étape 3 — Serveur web (Nginx / Apache)</strong><br>
+            Le navigateur se connecte directement au serveur web à cette adresse IP. Le serveur web reçoit la requête
+            HTTP et joue le rôle de chef d'orchestre : il décide quoi faire avec la demande. Si c'est un fichier
+            statique (image, CSS), il le renvoie directement. Sinon, il passe la main au backend.</p>
+
+        <p><strong>Étape 4 — Backend (code applicatif)</strong><br>
+            C'est ici que tourne ton code — Flask, Node.js, Django… Le backend traite la logique métier :
+            authentification, calculs, préparation des données. S'il a besoin de données stockées, il interroge la base
+            de données.</p>
+
+        <p><strong>Étape 5 — Base de données</strong><br>
+            La base de données (PostgreSQL, SQLite…) stocke toutes les données persistantes. Elle répond au backend avec
+            les données demandées. Le backend les formate, puis renvoie une réponse (HTML ou JSON) qui remonte jusqu'au
+            navigateur pour afficher la page.</p>
+
+        <svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M1 1L9 5L1 9" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </marker>
+                <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M1 1L9 5L1 9" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </marker>
+                <marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M1 1L9 5L1 9" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </marker>
+                <marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M1 1L9 5L1 9" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </marker>
+                <marker id="mbl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M1 1L9 5L1 9" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </marker>
+            </defs>
+
+            <!-- Conteneur serveur (pointillé) -->
+            <rect x="310" y="18" width="494" height="390" rx="16" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"
+                stroke-dasharray="8 5" />
+            <text x="557" y="424" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#9ca3af"
+                letter-spacing=".05em">SERVEUR D'HÉBERGEMENT</text>
+
+            <!-- NODE 1 : Navigateur -->
+            <g>
+                <rect x="20" y="40" width="148" height="72" rx="12" fill="#f0fdf4" stroke="#10b981"
+                    stroke-width="1.5" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#059669" x="94" y="62"
+                    text-anchor="middle" letter-spacing=".06em">NAVIGATEUR</text>
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#111827" x="94" y="84"
+                    text-anchor="middle">Tu tapes une URL</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="94" y="100"
+                    text-anchor="middle">monsite.com</text>
+            </g>
+
+            <!-- Flèche 1 → DNS -->
+            <line x1="170" y1="76" x2="224" y2="76" stroke="#10b981" stroke-width="1.5" marker-end="url(#mt)" />
+            <text font-family="DM Sans,sans-serif" font-size="9" fill="#10b981" x="197" y="68"
+                text-anchor="middle">requête DNS</text>
+
+            <!-- NODE 2 : DNS -->
+            <g>
+                <rect x="226" y="40" width="148" height="72" rx="12" fill="#fffbeb" stroke="#f59e0b"
+                    stroke-width="1.5" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#d97706" x="300" y="62"
+                    text-anchor="middle" letter-spacing=".06em">DNS</text>
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#111827" x="300" y="84"
+                    text-anchor="middle">Serveur DNS</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="300" y="100"
+                    text-anchor="middle">nom → adresse IP</text>
+            </g>
+
+            <!-- Flèche retour IP -->
+            <line x1="226" y1="92" x2="172" y2="92" stroke="#f59e0b" stroke-width="1.2" marker-end="url(#mb)" />
+            <text font-family="DM Sans,sans-serif" font-size="9" fill="#f59e0b" x="199" y="107" text-anchor="middle">IP
+                retournée</text>
+
+            <!-- NODE 3 : Serveur web -->
+            <g>
+                <rect x="338" y="40" width="148" height="72" rx="12" fill="#eff6ff" stroke="#3b82f6"
+                    stroke-width="1.5" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#2563eb" x="412" y="62"
+                    text-anchor="middle" letter-spacing=".06em">SERVEUR WEB</text>
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#111827" x="412" y="84"
+                    text-anchor="middle">Nginx / Apache</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="412" y="100"
+                    text-anchor="middle">reçoit la requête HTTP</text>
+            </g>
+
+            <!-- Flèche navigateur → serveur web (courbe basse) -->
+            <path d="M94 114 L94 150 L412 150 L412 114" fill="none" stroke="#3b82f6" stroke-width="1.5"
+                marker-end="url(#mbl)" />
+            <text font-family="DM Sans,sans-serif" font-size="9" fill="#3b82f6" x="253" y="145"
+                text-anchor="middle">connexion directe</text>
+
+            <!-- Flèche 3 → Backend -->
+            <line x1="412" y1="114" x2="412" y2="178" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#mbl)" />
+
+            <!-- NODE 4 : Backend -->
+            <g>
+                <rect x="328" y="180" width="168" height="72" rx="12" fill="#f5f3ff" stroke="#8b5cf6"
+                    stroke-width="1.5" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#7c3aed" x="412" y="202"
+                    text-anchor="middle" letter-spacing=".06em">BACKEND</text>
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#111827" x="412" y="224"
+                    text-anchor="middle">Code applicatif</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="412" y="240"
+                    text-anchor="middle">Flask / Node.js / Django…</text>
+            </g>
+
+            <!-- Flèche 4 → BDD -->
+            <line x1="412" y1="254" x2="412" y2="318" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#mp)" />
+            <text font-family="DM Sans,sans-serif" font-size="9" fill="#8b5cf6" x="424" y="290" text-anchor="start">lit
+                / écrit</text>
+
+            <!-- NODE 5 : Base de données -->
+            <g>
+                <rect x="308" y="320" width="208" height="72" rx="12" fill="#fef2f2" stroke="#ef4444"
+                    stroke-width="1.5" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#dc2626" x="412" y="342"
+                    text-anchor="middle" letter-spacing=".06em">BASE DE DONNÉES</text>
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#111827" x="412" y="364"
+                    text-anchor="middle">Stockage persistant</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="412" y="380"
+                    text-anchor="middle">PostgreSQL / SQLite / MySQL</text>
+            </g>
+
+            <!-- Flèche retour BDD → Backend -->
+            <path d="M308 356 L250 356 L250 216 L326 216" fill="none" stroke="#ef4444" stroke-width="1.2"
+                marker-end="url(#mr)" />
+            <text font-family="DM Sans,sans-serif" font-size="9" fill="#ef4444" x="238" y="295"
+                text-anchor="middle">données</text>
+
+            <!-- Flèche réponse finale Backend → Navigateur -->
+            <path d="M328 206 L180 206 L180 114" fill="none" stroke="#8b5cf6" stroke-width="1.5"
+                marker-end="url(#mp)" />
+            <text font-family="DM Sans,sans-serif" font-size="9" fill="#8b5cf6" x="246" y="201"
+                text-anchor="middle">réponse HTML / JSON</text>
+
+            <!-- FICHIERS STOCKÉS -->
+            <g>
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#6b7280" x="620" y="44"
+                    text-anchor="middle" letter-spacing=".05em">FICHIERS STOCKÉS</text>
+
+                <rect x="530" y="56" width="80" height="52" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#2563eb" x="570" y="76"
+                    text-anchor="middle">HTML</text>
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#6b7280" x="570" y="97"
+                    text-anchor="middle">CSS / JS</text>
+
+                <rect x="622" y="56" width="80" height="52" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#7c3aed" x="662" y="76"
+                    text-anchor="middle">Code</text>
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#6b7280" x="662" y="97"
+                    text-anchor="middle">backend</text>
+
+                <rect x="714" y="56" width="80" height="52" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#dc2626" x="754" y="76"
+                    text-anchor="middle">BDD</text>
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#6b7280" x="754" y="97"
+                    text-anchor="middle">données</text>
+
+                <rect x="530" y="120" width="80" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#d97706" x="570" y="140"
+                    text-anchor="middle">Médias</text>
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#6b7280" x="570" y="161"
+                    text-anchor="middle">images / PDF</text>
+
+                <rect x="622" y="120" width="172" height="52" rx="10" fill="#f9fafb" stroke="#d1d5db"
+                    stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#374151" x="708" y="140"
+                    text-anchor="middle">Config &amp; logs</text>
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#6b7280" x="708" y="161"
+                    text-anchor="middle">nginx.conf, .env, access.log</text>
+            </g>
+
+            <!-- Légende -->
+            <g>
+                <line x1="20" y1="380" x2="46" y2="380" stroke="#10b981" stroke-width="1.5" />
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#6b7280" x="52" y="384">Requête</text>
+
+                <line x1="110" y1="380" x2="136" y2="380" stroke="#8b5cf6" stroke-width="1.5" />
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#6b7280" x="142" y="384">Réponse</text>
+
+                <line x1="200" y1="380" x2="226" y2="380" stroke="#ef4444" stroke-width="1.5" />
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#6b7280" x="232" y="384">Données BDD</text>
+            </g>
+
+        </svg>
+
+
+        </ol>
+        </div>
+
+
+        <h2 id="serveur">Types de serveur </h2>
+        <p>On compte généralement 9 types principaux, regroupés en 4 catégories :</p>
+
+        <p><strong>La couche web</strong> : le serveur web (qui reçoit les requêtes HTTP), le serveur d'application (qui
+            exécute ton code), et le serveur de base de données (qui stocke les données).</p>
+
+        <p><strong>L'infrastructure réseau</strong> : le serveur DNS (annuaire d'Internet), le serveur de fichiers
+            (partage de documents), et le serveur mail (envoi/réception d'e-mails).</p>
+
+        <p><strong>Les services spécialisés</strong> : le proxy (intermédiaire réseau), le cache (accélérateur de
+            requêtes), et le serveur de jeu (temps réel multijoueur).</p>
+
+        <p><strong>Les services applicatifs</strong> : l'authentification (gestion des accès), le streaming
+            (vidéo/audio), et les APIs (communication entre services).</p>
+        <div>
+
+            <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5"
+                        orient="auto">
+                        <path d="M1 1L9 5L1 9" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </marker>
+                </defs>
+
+                <!-- ══ TITRE ══ -->
+                <text font-family="DM Sans,sans-serif" font-size="18" font-weight="600" fill="#111827" x="450" y="38"
+                    text-anchor="middle">Types de serveurs</text>
+                <text font-family="DM Sans,sans-serif" font-size="11" fill="#9ca3af" x="450" y="56"
+                    text-anchor="middle">9 types principaux · 4 catégories</text>
+
+                <!-- ════════════════════════════════════════
+       CATÉGORIE 1 — Couche web
+  ════════════════════════════════════════ -->
+                <rect x="20" y="72" width="260" height="230" rx="14" fill="#f8faff" stroke="#bfdbfe"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#2563eb" x="150" y="92"
+                    text-anchor="middle" letter-spacing=".06em">COUCHE WEB</text>
+
+                <!-- Serveur web -->
+                <rect x="36" y="104" width="228" height="56" rx="10" fill="#eff6ff" stroke="#3b82f6"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#1d4ed8" x="150" y="126"
+                    text-anchor="middle">Serveur web</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="150" y="144"
+                    text-anchor="middle">Nginx, Apache · reçoit les requêtes HTTP</text>
+
+                <!-- Serveur d'appli -->
+                <rect x="36" y="172" width="228" height="56" rx="10" fill="#eff6ff" stroke="#3b82f6"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#1d4ed8" x="150" y="194"
+                    text-anchor="middle">Serveur d'application</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="150" y="212"
+                    text-anchor="middle">Flask, Node.js, Django · exécute le code</text>
+
+                <!-- Serveur BDD -->
+                <rect x="36" y="240" width="228" height="50" rx="10" fill="#eff6ff" stroke="#3b82f6"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#1d4ed8" x="150" y="261"
+                    text-anchor="middle">Serveur de base de données</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="150" y="279"
+                    text-anchor="middle">PostgreSQL, MySQL · stocke les données</text>
+
+                <!-- ════════════════════════════════════════
+       CATÉGORIE 2 — Infrastructure réseau
+  ════════════════════════════════════════ -->
+                <rect x="320" y="72" width="260" height="230" rx="14" fill="#fffdf5" stroke="#fde68a"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#d97706" x="450" y="92"
+                    text-anchor="middle" letter-spacing=".06em">INFRASTRUCTURE RÉSEAU</text>
+
+                <!-- DNS -->
+                <rect x="336" y="104" width="228" height="56" rx="10" fill="#fffbeb" stroke="#f59e0b"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#b45309" x="450" y="126"
+                    text-anchor="middle">Serveur DNS</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="450" y="144"
+                    text-anchor="middle">Traduit nom de domaine → adresse IP</text>
+
+                <!-- Fichiers -->
+                <rect x="336" y="172" width="228" height="56" rx="10" fill="#fffbeb" stroke="#f59e0b"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#b45309" x="450" y="194"
+                    text-anchor="middle">Serveur de fichiers</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="450" y="212"
+                    text-anchor="middle">FTP, SFTP, NFS · partage de documents</text>
+
+                <!-- Mail -->
+                <rect x="336" y="240" width="228" height="50" rx="10" fill="#fffbeb" stroke="#f59e0b"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#b45309" x="450" y="261"
+                    text-anchor="middle">Serveur mail</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="450" y="279"
+                    text-anchor="middle">SMTP, IMAP · envoi et réception d'e-mails</text>
+
+                <!-- ════════════════════════════════════════
+       CATÉGORIE 3 — Optimisation / Spécialité
+  ════════════════════════════════════════ -->
+                <rect x="620" y="72" width="260" height="230" rx="14" fill="#f5f3ff" stroke="#c4b5fd"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#7c3aed" x="750" y="92"
+                    text-anchor="middle" letter-spacing=".06em">OPTIMISATION</text>
+
+                <!-- Proxy -->
+                <rect x="636" y="104" width="228" height="56" rx="10" fill="#f5f3ff" stroke="#8b5cf6"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#6d28d9" x="750" y="126"
+                    text-anchor="middle">Serveur proxy</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="750" y="144"
+                    text-anchor="middle">Intermédiaire · filtre le trafic réseau</text>
+
+                <!-- Cache -->
+                <rect x="636" y="172" width="228" height="56" rx="10" fill="#f5f3ff" stroke="#8b5cf6"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#6d28d9" x="750" y="194"
+                    text-anchor="middle">Serveur cache</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="750" y="212"
+                    text-anchor="middle">Redis, Memcached · accélère les réponses</text>
+
+                <!-- Jeu -->
+                <rect x="636" y="240" width="228" height="50" rx="10" fill="#f5f3ff" stroke="#8b5cf6"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#6d28d9" x="750" y="261"
+                    text-anchor="middle">Serveur de jeu</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="750" y="279"
+                    text-anchor="middle">Temps réel · gère les sessions multijoueur</text>
+
+                <!-- ════════════════════════════════════════
+       CATÉGORIE 4 — Services applicatifs
+  ════════════════════════════════════════ -->
+                <rect x="170" y="340" width="560" height="180" rx="14" fill="#fff1f2" stroke="#fecdd3"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#e11d48" x="450" y="360"
+                    text-anchor="middle" letter-spacing=".06em">SERVICES APPLICATIFS</text>
+
+                <!-- Auth -->
+                <rect x="186" y="372" width="160" height="56" rx="10" fill="#fff1f2" stroke="#f43f5e"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#be123c" x="266" y="394"
+                    text-anchor="middle">Serveur auth</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="266" y="412"
+                    text-anchor="middle">OAuth, LDAP, JWT</text>
+
+                <!-- Streaming -->
+                <rect x="370" y="372" width="160" height="56" rx="10" fill="#fff1f2" stroke="#f43f5e"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#be123c" x="450" y="394"
+                    text-anchor="middle">Serveur streaming</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="450" y="412"
+                    text-anchor="middle">Vidéo / audio en direct</text>
+
+                <!-- API -->
+                <rect x="554" y="372" width="160" height="56" rx="10" fill="#fff1f2" stroke="#f43f5e"
+                    stroke-width="1.2" />
+                <text font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#be123c" x="634" y="394"
+                    text-anchor="middle">Serveur API</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="634" y="412"
+                    text-anchor="middle">REST, GraphQL · échange de données</text>
+
+                <!-- Description catégorie 4 -->
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#9ca3af" x="450" y="454"
+                    text-anchor="middle">Gestion des accès, diffusion de contenu, communication entre
+                    services</text>
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#9ca3af" x="450" y="470"
+                    text-anchor="middle">Ces serveurs s'appuient sur les 3 catégories ci-dessus</text>
+
+                <!-- ══ Flèches verticales entre catégories 1-3 et catégorie 4 ══ -->
+                <line x1="150" y1="304" x2="300" y2="340" stroke="#d1d5db" stroke-width="1" marker-end="url(#ma)" />
+                <line x1="450" y1="304" x2="450" y2="338" stroke="#d1d5db" stroke-width="1" marker-end="url(#ma)" />
+                <line x1="750" y1="304" x2="600" y2="340" stroke="#d1d5db" stroke-width="1" marker-end="url(#ma)" />
+
+                <!-- ══ LÉGENDE ══ -->
+                <rect x="20" y="548" width="10" height="10" rx="2" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="36" y="558">Couche
+                    web</text>
+
+                <rect x="150" y="548" width="10" height="10" rx="2" fill="#fffbeb" stroke="#f59e0b" stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="166" y="558">Infrastructure
+                    réseau</text>
+
+                <rect x="320" y="548" width="10" height="10" rx="2" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="336" y="558">Optimisation</text>
+
+                <rect x="450" y="548" width="10" height="10" rx="2" fill="#fff1f2" stroke="#f43f5e" stroke-width="1" />
+                <text font-family="DM Sans,sans-serif" font-size="10" fill="#6b7280" x="466" y="558">Services
+                    applicatifs</text>
+
+                <text font-family="DM Sans,sans-serif" font-size="9" fill="#d1d5db" x="450" y="585"
+                    text-anchor="middle">Les flèches indiquent que les services applicatifs dépendent des 3 autres
+                    catégories</text>
+
+            </svg>
+            <h2 id="hebergement">Types d'hebergement</h2>
+            <p><strong>Hébergement mutualisé — l'immeuble en colocation</strong><br>
+                Imagine un grand immeuble avec 100 appartements. Tous les locataires partagent le même bâtiment, le même
+                ascenseur, la même connexion internet de l'immeuble. Toi tu as ton appartement (ton site), mais si un
+                voisin fait une fête bruyante (un site qui consomme trop de ressources), ça ralentit tout le monde. Le
+                loyer est très bas parce que les charges sont divisées entre 100 personnes. C'est exactement ça
+                l'hébergement mutualisé — une seule machine physique, des dizaines de sites dessus, chacun avec son
+                petit espace. Tu n'as aucun contrôle sur la machine, tu ne peux pas installer ce que tu veux, mais c'est
+                le moins cher et le plus simple à gérer.</p>
+
+            <p><strong>VPS — l'appartement dans un immeuble divisé</strong><br>
+                Reprends le même immeuble, mais cette fois un architecte a transformé chaque appartement en logement
+                complètement indépendant avec ses propres compteurs d'eau, d'électricité, sa propre serrure. Si le
+                voisin fait une fête, ça ne t'affecte plus. La machine physique est toujours partagée, mais grâce à la
+                virtualisation (logiciel qui simule des machines séparées), ton VPS se comporte comme si tu avais ta
+                propre machine. Tu peux installer Nginx, Flask, PostgreSQL, Redis — exactement ce que tu veux. C'est le
+                meilleur compromis pour un développeur : un Contabo à 5€/mois te donne une vraie liberté technique pour
+                héberger AgroMarket IA.</p>
+
+            <p><strong>Serveur dédié — la villa pour toi seul</strong><br>
+                Là tu loues une villa entière. Pas de voisins, pas de partage, toute la puissance de la machine pour ton
+                seul usage. Si le site a des millions de visites, des calculs lourds, des bases de données énormes —
+                c'est là que ça devient nécessaire. Le problème : c'est cher (50 000 à 200 000 FCFA/mois), et tu dois
+                tout gérer toi-même côté maintenance matérielle. Les grandes entreprises l'utilisent, pas les
+                développeurs qui démarrent.</p>
+
+            <p><strong>Cloud — la ville modulable</strong><br>
+                Le cloud c'est une approche complètement différente. Au lieu d'une machine fixe, tu accèdes à un parc de
+                milliers de machines qui se partagent les ressources à la demande. Si ton site reçoit 10 visites
+                aujourd'hui, tu utilises peu de ressources. Si demain il en reçoit 1 million (tu passes à la télé par
+                exemple), le cloud ajoute automatiquement des machines pour absorber le trafic — puis les retire quand
+                le pic est passé. C'est ça la scalabilité. AWS, Google Cloud et Azure sont les géants de ce domaine.
+                Railway et Render sont des versions simplifiées du cloud, idéales pour des projets comme le tien : tu
+                déploies ton code Flask en quelques minutes sans configurer de serveur.</p>
+
+            <link rel="stylesheet" href="hebergement.css">
+
+            <h1>Hébergement web — Avantages &amp; Inconvénients</h1>
+            <p class="subtitle">Comparaison complète des 4 types d'hébergement</p>
+
+            <div class="grid">
+
+                <!-- MUTUALISÉ -->
+                <div class="card c-green">
+                    <div class="card-header">
+                        <span class="badge">MUTUALISÉ</span>
+                        <h2>Hébergement partagé</h2>
+                        <p>Plusieurs sites sur la même machine physique</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="section-title av-title">
+                            <span class="dot" style="background:#10b981"></span>
+                            AVANTAGES
+                        </div>
+                        <ul class="avantages">
+                            <li>Très bon marché (1 000 – 5 000 FCFA/mois)</li>
+                            <li>Aucune configuration technique requise</li>
+                            <li>Panneau de contrôle simple (cPanel)</li>
+                            <li>Support client inclus</li>
+                            <li>Idéal pour débuter</li>
+                        </ul>
+                        <div class="section-title inc-title">
+                            <span class="dot" style="background:#ef4444"></span>
+                            INCONVÉNIENTS
+                        </div>
+                        <ul class="inconvenients">
+                            <li>Ressources partagées — voisin gourmand = lenteur</li>
+                            <li>Impossible d'installer ses propres logiciels</li>
+                            <li>Pas adapté aux apps Python / Node.js</li>
+                            <li>Performances imprévisibles</li>
+                            <li>Pas de contrôle sur le serveur</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- VPS -->
+                <div class="card c-blue">
+                    <div class="card-header">
+                        <span class="badge">VPS</span>
+                        <h2>Serveur virtuel privé</h2>
+                        <p>Machine virtuelle dédiée sur un serveur physique</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="section-title av-title">
+                            <span class="dot" style="background:#10b981"></span>
+                            AVANTAGES
+                        </div>
+                        <ul class="avantages">
+                            <li>Ressources garanties (RAM, CPU réservés)</li>
+                            <li>Contrôle total — installe ce que tu veux</li>
+                            <li>Bon rapport qualité/prix (3 000 – 15 000 FCFA)</li>
+                            <li>Isolation réelle des voisins</li>
+                            <li>Idéal pour Flask, Node.js, PostgreSQL</li>
+                        </ul>
+                        <div class="section-title inc-title">
+                            <span class="dot" style="background:#ef4444"></span>
+                            INCONVÉNIENTS
+                        </div>
+                        <ul class="inconvenients">
+                            <li>Nécessite des connaissances Linux</li>
+                            <li>Tu gères toi-même la sécurité et les mises à jour</li>
+                            <li>Capacité fixe — si trafic explose, il faut migrer</li>
+                            <li>Pas de scalabilité automatique</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- DÉDIÉ -->
+                <div class="card c-purple">
+                    <div class="card-header">
+                        <span class="badge">DÉDIÉ</span>
+                        <h2>Serveur dédié</h2>
+                        <p>Une machine physique entière pour toi seul</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="section-title av-title">
+                            <span class="dot" style="background:#10b981"></span>
+                            AVANTAGES
+                        </div>
+                        <ul class="avantages">
+                            <li>Performances maximales — zéro partage</li>
+                            <li>Contrôle total sur le hardware</li>
+                            <li>Idéal pour très fort trafic</li>
+                            <li>Données 100% isolées (sécurité)</li>
+                            <li>Personnalisation hardware possible</li>
+                        </ul>
+                        <div class="section-title inc-title">
+                            <span class="dot" style="background:#ef4444"></span>
+                            INCONVÉNIENTS
+                        </div>
+                        <ul class="inconvenients">
+                            <li>Très coûteux (50 000 – 200 000 FCFA/mois)</li>
+                            <li>Surdimensionné pour 99% des projets</li>
+                            <li>Maintenance matérielle complexe</li>
+                            <li>Pas de scalabilité automatique</li>
+                            <li>Délai de provisionnement (24-48h)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CLOUD -->
+                <div class="card c-amber">
+                    <div class="card-header">
+                        <span class="badge">CLOUD</span>
+                        <h2>Hébergement cloud</h2>
+                        <p>Ressources distribuées sur plusieurs machines</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="section-title av-title">
+                            <span class="dot" style="background:#10b981"></span>
+                            AVANTAGES
+                        </div>
+                        <ul class="avantages">
+                            <li>Scalabilité automatique (trafic × 100 = OK)</li>
+                            <li>Haute disponibilité — redondance intégrée</li>
+                            <li>Pay-as-you-go — tu paies ce que tu consommes</li>
+                            <li>Déploiement en quelques minutes</li>
+                            <li>Options gratuites pour débuter (Railway, Render)</li>
+                        </ul>
+                        <div class="section-title inc-title">
+                            <span class="dot" style="background:#ef4444"></span>
+                            INCONVÉNIENTS
+                        </div>
+                        <ul class="inconvenients">
+                            <li>Facture imprévisible si trafic explose</li>
+                            <li>AWS/GCP complexes à configurer</li>
+                            <li>Dépendance au fournisseur (vendor lock-in)</li>
+                            <li>Latence potentielle si serveurs loin de l'Afrique</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            <div class="plateforme">
+                <h2 id="plateforme">Plateforme d'hébergement</h2>
+                <p>Une plateforme d'hébergement est un service intermédiaire qui prend ton code et le fait tourner sur
+                    ses
+                    propres serveurs, sans que tu aies à configurer quoi que ce soit au niveau machine. Tu interagis
+                    avec
+                    une interface simple (dashboard, CLI, GitHub) pendant que la plateforme gère tout le reste :
+                    serveurs,
+                    réseau, sécurité, mises à jour, disponibilité.</p>
+
+                <p><strong>Les principales plateformes et leurs particularités</strong></p>
+                <img src="asset/images/vercel.png">
+                <p><strong>Vercel</strong>
+
+                    Spécialisée frontend. Conçue par l'équipe de Next.js. Tu connectes GitHub et chaque git push
+                    déclenche
+                    un déploiement automatique. Réseau CDN mondial intégré — ton site est distribué partout dans le
+                    monde
+                    pour un chargement ultra rapide. Pas adaptée au backend lourd (Flask, BDD persistante). Gratuit pour
+                    les
+                    projets personnels.
+                </p>
+
+                <img src="asset/images/netlify.png">
+                <p><strong>Netlify</strong><br>
+                    Même positionnement que Vercel — frontend statique. Point fort : les "Netlify Functions" permettent
+                    d'ajouter de petites fonctions backend sans serveur. Interface très simple, on peut même
+                    glisser-déposer
+                    un dossier HTML pour le mettre en ligne immédiatement. Très utilisée pour les sites vitrines et
+                    portfolios.
+                </p>
+
+                <img src="asset/images/railway.png">
+                <p><strong>Railway</strong><br>
+                    Orientée backend. Tu déploies Flask, Node.js, Django avec une base de données PostgreSQL ou MySQL
+                    directement depuis l'interface. Détecte automatiquement le langage de ton projet. Plan gratuit de
+                    500
+                    heures/mois. La plus simple pour déployer un backend Python.
+                </p>
+
+                <img src="asset/images/render.png">
+                <p><strong>Render</strong><br>
+                    Similaire à Railway. Supporte Flask, Node.js, Go, Ruby. Propose aussi des bases de données
+                    PostgreSQL
+                    managées et des "cron jobs" (tâches planifiées). Inconvénient du plan gratuit : le serveur dort
+                    après 15
+                    minutes d'inactivité et met ~30 secondes à se réveiller.
+                </p>
+
+                <img src="asset/images/heroku.png">
+                <p><strong>Heroku</strong><br>
+                    L'une des premières plateformes de ce type, créée en 2007. A longtemps été la référence pour
+                    déployer
+                    des apps Python/Ruby/Node.js facilement. A supprimé son plan gratuit en 2022, ce qui a poussé
+                    beaucoup
+                    de développeurs vers Railway et Render. Reste fiable et mature mais payant dès le départ.
+                </p>
+
+                <img src="asset/images/digital.png">
+                <p><strong>DigitalOcean App Platform</strong><br>
+
+                    Le service managé de DigitalOcean (qui propose aussi des VPS). Tu déploies ton backend sans gérer de
+                    serveur, avec PostgreSQL inclus. Plus fiable que Railway pour la production, mais payant
+                    (~10$/mois).
+                    Bon compromis entre simplicité et robustesse.
+                </p>
+
+                <img src="asset/images/firebase.png">
+                <p><strong>Firebase (Google)</strong><br>
+                    Plateforme complète de Google. Spécialité : apps mobiles et web en temps réel. Fournit une base de
+                    données NoSQL (Firestore), un système d'authentification, du stockage de fichiers et du hosting —
+                    tout
+                    en un. Idéale si ton app a besoin de mises à jour en temps réel (chat, notifications live). Gratuit
+                    jusqu'à une certaine limite.
+                </p>
+
+                <img src="asset/images/supabase.jpg">
+                <p><strong>Supabase</strong><br>
+                    Surnommée "l'alternative open-source à Firebase". Fournit une base de données PostgreSQL, une
+                    authentification, du stockage et des APIs générées automatiquement depuis ta BDD. Très appréciée des
+                    développeurs qui veulent un backend complet sans écrire de code serveur. Plan gratuit généreux.
+                </p>
+
+                <img src="asset/images/planet.png">
+                <p><strong>PlanetScale</strong><br>
+                    Spécialisée bases de données MySQL uniquement. Très haute performance, scalabilité automatique,
+                    branches
+                    de base de données comme Git. Utilisée par de grandes apps. Plan gratuit disponible.
+                </p>
+
+                <img src="asset/images/cloud.png">
+                <p><strong>Cloudflare Pages / Workers</strong><br>
+                    Hébergement frontend (Pages) et fonctions légères à la périphérie du réseau mondial de Cloudflare
+                    (Workers). Extrêmement rapide car le code s'exécute au plus proche de l'utilisateur. Gratuit et très
+                    généreux. Limité aux traitements légers — pas de BDD persistante native.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3>Veille · Serveur d'hébergement</h3>
+                <p>Veille — Groupe C</p>
+
+            </div>
+            <div>
+                <h3>Sections</h3>
+                <a href="#definition">Définition</a>
+                <a href="#fonctionnement">Fonctionnement</a>
+                <a href="#serveur">serveurs</a>
+                <a href="#hebergement">Hebergement</a>
+                <a href="#plateforme">Plateformes</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <a href="mailto:edgaryao2@gmail.com"><i class="fa-solid fa-envelope fa-sm"></i> edgaryao2@gmail.com</a>
+                <a href="tel:+2250500028163"><i class="fa-solid fa-phone fa-sm"></i> +225 05 000 28 163</a>
+                <a href="https://github.com/edgaryao" target="_blank"><i class="fa-brands fa-github fa-sm"></i>
+                    github.com/edgaryao</a>
+            </div>
+
+
+            <div class="footer-bottom">
+                <span>© 2026 Veille — Tous droits réservés</span>
+                <span class="back-top"><a href="#home"><i class="fa-solid fa-arrow-up"></i> Haut</a></span>
+            </div>
+    </footer>
+
+</body>
+
+</html>
